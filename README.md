@@ -1,58 +1,70 @@
-# Event decoration website
+# D.B decor
 
-A responsive, single-page site for an event decoration business. It uses plain HTML, CSS and JavaScript, with no build step or framework.
+The website uses Next.js App Router and TypeScript. All media and fonts are local. The site exports to static files and opens WhatsApp for visitors to review their booking requests.
 
-## Preview locally
+## Run on Windows
 
-1. Open a terminal in this folder.
-2. Start a small local web server:
+Use Node.js 24 with npm. Open PowerShell in the folder containing package.json.
 
-       python -m http.server 8000
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
 
-3. Open http://localhost:8000 in your browser.
+Run the first command on a fresh checkout or after package-lock.json changes. Open [the local site](http://localhost:3000) using the port printed by Next.js. Save a change to see it in the browser. Press Ctrl+C to stop the server.
 
-You can also open index.html directly, but a local server is closer to how the published site behaves.
+## Maintain the site
 
-## Add your business details
+| Change | File |
+| --- | --- |
+| Business information, service options, gallery entries, featured clip and About photo | [site-config.ts](site-config.ts) |
+| Section order and page copy | [app/page.tsx](app/page.tsx) |
+| Metadata and font imports | [app/layout.tsx](app/layout.tsx) |
+| Colours, navigation, layout, services and footer | [app/globals.css](app/globals.css) |
+| Header and floating link | [components/Header.tsx](components/Header.tsx) |
+| Video playback, gallery and viewer | [components/Film.tsx](components/Film.tsx), [components/Portfolio.tsx](components/Portfolio.tsx), [app/portfolio.css](app/portfolio.css) |
+| Booking form and styling | [components/BookingForm.tsx](components/BookingForm.tsx), [app/booking.css](app/booking.css) |
+| Contact details and WhatsApp links | [components/ContactDetails.tsx](components/ContactDetails.tsx), [lib/contact.ts](lib/contact.ts) |
 
-Edit site-config.js:
+Use `npm.cmd run format` to format the project source with Prettier.
 
-- Replace the business name, service area, WhatsApp number, email and social links.
-- Enter WhatsApp as country code plus number using digits only. Do not include a plus sign, spaces or punctuation.
-- Confirm the suggested service categories, then update their descriptions and availability notes.
-- Add or remove gallery items in the gallery array. Each item needs a title, event type, image URL and descriptive alt text.
+## Business details and bookings
 
-Update the page title, meta description and owner introduction in index.html after the real details are ready. Search for bracketed text to find placeholders. Do not publish the template with sample details or stock references presented as your own work.
+Edit the business section of site-config.ts to update the name, phone, WhatsApp, email, location, opening hours, TikTok handle and optional owner story. The contact section and footer share these details. Leave an item empty ("") to hide it. Use a Nigerian local phone number or a number starting with + for calls. Enter the WhatsApp country code and number using digits only.
 
-## Add your photos
+The enquiry button opens WhatsApp with the visitor’s name, event type, date, venue and details filled in. The visitor reviews and sends the message in WhatsApp. If the WhatsApp number is blank, the booking form and WhatsApp links are hidden. Confirm the example services and clear servicesLabel once confirmed.
 
-Replace the stock image URLs in site-config.js and index.html with photos you own or have permission to use. For the gallery, keep the image URL, alt text and event type together in each gallery entry. Use descriptive alt text that explains what is visible. The browser requests gallery images lazily, and the sample Unsplash URLs use resized, compressed image variants.
+## Portfolio
 
-For faster loading and reliable free hosting, you can add optimized image files inside a folder such as images/ and point the config URLs to them. Resize images to the display size, export photographs as WebP or JPEG, and keep filenames descriptive. Update the hero and About image URLs in index.html too.
+Save a portrait MP4 and a matching JPEG cover in public/media/ with the same filename stem. For example, use arch.mp4 and arch.jpg. Add an object in the gallery list in site-config.ts with file set to "arch", plus title, type and alt. Categories come from type. Use descriptive alt text. Export silent H.264 video with fast start and a 9:16 frame. Keep originals outside the repository. The active viewer loads one video at a time.
 
-## Update the site
+For a still image in About, change detail.image and detail.alt and keep the image in public/media/. The hero field selects one 9:16 clip and its matching JPEG by filename stem. Choose an arch or detail with a steady camera, clear lighting and enough space around the focal point.
 
-- Business details and gallery entries live in site-config.js.
-- Page sections and SEO metadata live in index.html.
-- Layout, colours, typography and responsive behaviour live in styles.css.
-- Navigation, gallery filters and the WhatsApp form live in script.js.
+## Source map
 
-The WhatsApp form opens a prefilled message for the visitor to review and send. It does not send a message automatically. The WhatsApp number must be set in site-config.js.
+All clips came from VID-20261224-WA files. Times are in seconds. Each gallery cover is a still from that same clip.
 
-## Deploy free
+| Source ending | Gallery files | Selected interval | Other placements |
+| --- | --- | --- | --- |
+| 0115 | ring.mp4 and ring.jpg | 0.15–2.83 | Balloon ring |
+| 0116 | stage.mp4 and stage.jpg | 0.19–4.93 | Masterclass arch |
+| 0118 | birthday.mp4 and birthday.jpg | 0.12–5.02 | Birthday ceiling |
+| 0121 | rainbow.mp4 and rainbow.jpg | 0.08–4.13 | Homepage on phone and desktop |
+| 0122 | opening.mp4 and opening.jpg | 17.42–22.51 | About uses detail.jpg at 3.05 seconds |
 
-### GitHub Pages
+All five original clips were 360 × 640. The website uses gently sharpened exports at the same dimensions and 30 fps (60 fps for the ring). Videos play silently only in view. Reduced motion and denied playback use matching stills. Swipe in the viewer or use the arrow keys to browse. Close with the × button or Escape. Upscale experiments are stored outside the project. For better detail, replace these files with exports from camera originals, ideally 1080 × 1920 or higher.
 
-1. Push this repository to GitHub.
-2. Open the repository’s Settings, then Pages.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Select the main branch and the root folder, then save.
-5. Wait for GitHub Pages to show the published site URL.
+## Build and publish
 
-### Netlify or Cloudflare Pages
+Stop the development server first. Build a fresh static copy, then preview it.
 
-Create a free account, import the GitHub repository, and deploy it as a static site. No build command is needed; use the repository root as the publish directory.
+```powershell
+npm.cmd run build
+npm.cmd start
+```
 
-## Privacy and repository hygiene
+Open [the production preview](http://127.0.0.1:3000). Use a web server for this site. Opening an HTML file directly from disk will not load Next.js assets correctly.
 
-The .gitignore excludes common local configuration, dependency and environment files. Never add passwords, private keys, API tokens or customer information to this repository.
+To publish on Cloudflare Pages, connect the private repository, use the main branch, set the build command to `npm run build`, and set the output directory to `out`. Alternatively, upload the contents of the generated `out` folder to a static host at the root of a domain. Rebuild after edits. The published files include all public contact details and media.
+
+Git ignores local archives under `private/`, installed dependencies, environment files and generated builds. Keep passwords, tokens and customer information out of the source and public folder.
