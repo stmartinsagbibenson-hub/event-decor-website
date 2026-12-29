@@ -32,6 +32,8 @@ const phoneContacts = numbers(business.phone).map((phone, index) => ({
   href: "tel:" + phone.replace(/[^+\d]/g, "").replace(/^0(?=\d{10}$)/, "+234"),
 }));
 const email = business.email.trim();
+const facebook = business.facebookPageUrl.trim();
+const instagram = business.instagram.trim().replace(/^@/, "");
 const tiktok = business.tiktok.trim().replace(/^@/, "");
 
 export const contacts: { label: string; value: string; href?: string }[] = [
@@ -40,6 +42,16 @@ export const contacts: { label: string; value: string; href?: string }[] = [
   { label: "Email", value: email, href: "mailto:" + email },
   { label: "Location", value: business.location.trim() },
   { label: "Hours", value: business.hours.trim() },
+  {
+    label: "Facebook",
+    value: facebook && (name || "Facebook page"),
+    href: facebook,
+  },
+  {
+    label: "Instagram",
+    value: instagram && "@" + instagram,
+    href: "https://www.instagram.com/" + encodeURIComponent(instagram) + "/",
+  },
   {
     label: "TikTok",
     value: tiktok && "@" + tiktok,

@@ -8,6 +8,10 @@ import ContactDetails from "@/components/ContactDetails";
 import BookingForm from "@/components/BookingForm";
 
 export default function Home() {
+  const { ceo } = site;
+  const portrait = ceo.portrait.trim();
+  const message = ceo.message.trim();
+  const ceoName = ceo.name.trim();
   return (
     <>
       <Icons />
@@ -37,13 +41,30 @@ export default function Home() {
           </div>
         </section>
         <section className="wrap split" id="about">
-          <Image
-            id="detail"
-            width={360}
-            height={640}
-            src={"/media/" + site.detail.image}
-            alt={site.detail.alt}
-          />
+          {portrait ? (
+            <figure className="ceo-portrait">
+              <div>
+                <Image
+                  fill
+                  src={"/media/" + portrait}
+                  alt={ceoName ? "" : "CEO of " + name}
+                  sizes="(max-width: 480px) 90vw, 420px"
+                />
+              </div>
+              <figcaption>
+                {ceoName && <strong>{ceoName}</strong>}
+                CEO, {name}
+              </figcaption>
+            </figure>
+          ) : (
+            <Image
+              id="detail"
+              width={360}
+              height={640}
+              src={"/media/" + site.detail.image}
+              alt={site.detail.alt}
+            />
+          )}
           <div>
             <p className="kicker">Behind the details</p>
             <h2>
@@ -56,6 +77,15 @@ export default function Home() {
             </p>
             {site.business.about.trim() && (
               <p id="story">{site.business.about}</p>
+            )}
+            {message && (
+              <section className="ceo-note" aria-labelledby="ceo-heading">
+                <h3 className="kicker" id="ceo-heading">
+                  A word from our CEO
+                </h3>
+                <blockquote>{message}</blockquote>
+                {ceoName && !portrait && <strong>{ceoName}</strong>}
+              </section>
             )}
             <BookLink label="Plan your event" />
           </div>

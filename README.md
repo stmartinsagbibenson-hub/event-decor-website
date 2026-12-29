@@ -34,6 +34,12 @@ Edit the business section of site-config.ts to update the name, phone, WhatsApp,
 
 The enquiry button opens WhatsApp with the visitor’s name, event type, date, venue and details filled in. The visitor reviews and sends the message in WhatsApp. If the WhatsApp number is blank, the booking form and WhatsApp links are hidden. Confirm the example services and clear servicesLabel once confirmed.
 
+## CEO and social profiles
+
+In site-config.ts, set ceo.portrait to the filename of an approved photo in public/media/. The portrait replaces the About still and uses a 4:5 crop. Add the display name in ceo.name and the approved message in ceo.message. Leave the message empty to hide the quote. With no portrait the original decor photo stays in place.
+
+Set business.facebookPageUrl to the full HTTPS page link and business.instagram to the username. Each appears in both the contact section and footer when provided. Empty fields stay hidden.
+
 ## Portfolio
 
 Save a portrait MP4 and a matching JPEG cover in public/media/ with the same filename stem. For example, use arch.mp4 and arch.jpg. Add an object in the gallery list in site-config.ts with file set to "arch", plus title, type and alt. Categories come from type. Use descriptive alt text. Export silent H.264 video with fast start and a 9:16 frame. Keep originals outside the repository. The active viewer loads one video at a time.

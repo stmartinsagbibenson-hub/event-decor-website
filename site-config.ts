@@ -7,8 +7,16 @@ export const site = {
     whatsappNumber: ["2348132224047", "2348138384985"], // Country code and number, digits only
     email: "adekansolaowofolaju291@gmail.com",
     tiktok: "dbdecors.ng",
+    facebookPageUrl: "https://www.facebook.com/adebimpe.olajumoke", // Full Facebook page URL
+    instagram: "", // Username with or without @
     hours: "Mon-Sat 9am-6pm",
     about: "",
+  },
+  ceo: {
+    name: "",
+    portrait: "ceo.webp",
+    message:
+      "My favourite part of decorating is seeing you smile when you first walk into the room. Thank you for inviting D.B Decor to share in your joy.",
   },
   hero: "rainbow",
   detail: {
@@ -75,9 +83,12 @@ export const site = {
     whatsappNumber: string[];
     email: string;
     tiktok: string;
+    facebookPageUrl: string;
+    instagram: string;
     hours: string;
     about: string;
   };
+  ceo: { name: string; portrait: string; message: string };
   hero: string;
   detail: { image: string; alt: string };
   servicesLabel: string;
