@@ -3,11 +3,11 @@ export const site = {
   business: {
     name: "D.B decor",
     location: "Abuja, Nigeria",
-    phone: "08132224047", // Nigerian local number or international number with +
-    whatsappNumber: "2348132224047", // Country code and number, digits only
+    phone: ["08132224047", "08138384985"], // Nigerian local number or international number with +
+    whatsappNumber: ["2348132224047", "2348138384985"], // Country code and number, digits only
     email: "adekansolaowofolaju291@gmail.com",
     tiktok: "dbdecors.ng",
-    hours: "24/7",
+    hours: "Mon-Sat 9am-6pm",
     about: "",
   },
   hero: "rainbow",
@@ -71,8 +71,8 @@ export const site = {
   business: {
     name: string;
     location: string;
-    phone: string;
-    whatsappNumber: string;
+    phone: string[];
+    whatsappNumber: string[];
     email: string;
     tiktok: string;
     hours: string;
